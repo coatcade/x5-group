@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>X5 FC — Футбольная команда X5 Group</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green-dark: #0f2d0f;
+    --green-mid: #1a4a1a;
+    --green-main: #2e7d32;
+    --green-bright: #2ecc71;
+    --green-light: #e8f5e9;
+    --white: #ffffff;
+    --off-white: #f8f8f6;
+    --gray-light: #f0f0ee;
+    --gray-mid: #888;
+    --gray-dark: #333;
+    --text: #1a1a1a;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--white);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(10, 29, 10, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(46,204,113,0.15);
+    padding: 0 48px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+  .nav-logo-mark {
+    width: 36px; height: 36px;
+    background: var(--green-bright);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 900; font-size: 14px; color: #0a3d1f;
+    letter-spacing: -0.5px;
+  }
+  .nav-logo-text { color: #fff; font-size: 15px; font-weight: 600; }
+  .nav-logo-sub { color: rgba(255,255,255,0.45); font-size: 12px; font-weight: 400; }
+
+  .nav-links {
+    display: flex; gap: 32px; list-style: none;
+  }
+  .nav-links a {
+    color: rgba(255,255,255,0.65);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 400;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--green-bright); }
+
+  .nav-cta {
+    background: var(--green-bright);
+    color: #0a3d1f !important;
+    font-weight: 600 !important;
+    padding: 8px 20px;
+    border-radius: 6px;
+    transition: opacity 0.2s !important;
+  }
+  .nav-cta:hover { opacity: 0.88; color: #0a3d1f !important; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(160deg, #0a1f0a 0%, #1a4a1a 50%, #0f3a1f 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 120px 48px 80px;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+  }
+
+  .hero-bg-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(46,204,113,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(46,204,113,0.06) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+
+  .hero-bg-circle {
+    position: absolute;
+    width: 700px; height: 700px;
+    border-radius: 50%;
+    border: 1px solid rgba(46,204,113,0.08);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+  .hero-bg-circle:nth-child(3) { width: 900px; height: 900px; border-color: rgba(46,204,113,0.05); }
+  .hero-bg-circle:nth-child(4) { width: 1100px; height: 1100px; border-color: rgba(46,204,113,0.03); }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(46,204,113,0.12);
+    border: 1px solid rgba(46,204,113,0.3);
+    border-radius: 20px;
+    padding: 6px 16px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--green-bright);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    position: relative;
+  }
+  .hero-badge-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--green-bright);
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%,100% { opacity:1; transform:scale(1); }
+    50% { opacity:0.5; transform:scale(0.8); }
+  }
+
+  .hero h1 {
+    font-size: clamp(48px, 7vw, 90px);
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.0;
+    letter-spacing: -2px;
+    margin-bottom: 10px;
+    position: relative;
+  }
+  .hero h1 span { color: var(--green-bright); }
+
+  .hero-sub {
+    font-size: 18px;
+    color: rgba(255,255,255,0.55);
+    font-weight: 300;
+    margin-bottom: 36px;
+    max-width: 520px;
+    line-height: 1.6;
+    position: relative;
+  }
+
+  .hero-actions {
+    display: flex; gap: 14px; justify-content: center;
+    flex-wrap: wrap;
+    position: relative;
+  }
+
+  .btn-primary {
+    background: var(--green-bright);
+    color: #0a3d1f;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 14px 32px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(46,204,113,0.3);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: rgba(255,255,255,0.75);
+    font-size: 15px;
+    font-weight: 500;
+    padding: 14px 32px;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.2);
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-secondary:hover { border-color: var(--green-bright); color: var(--green-bright); }
+
+  .hero-stats {
+    display: flex;
+    gap: 48px;
+    margin-top: 64px;
+    position: relative;
+    justify-content: center;
+  }
+  .hero-stat { text-align: center; }
+  .hero-stat-num {
+    font-size: 36px; font-weight: 900; color: #fff;
+    line-height: 1;
+  }
+  .hero-stat-num span { color: var(--green-bright); }
+  .hero-stat-label {
+    font-size: 12px; color: rgba(255,255,255,0.4);
+    margin-top: 4px; font-weight: 400;
+  }
+  .hero-stat-divider {
+    width: 1px; background: rgba(255,255,255,0.1);
+    align-self: stretch;
+  }
+
+  /* ── SECTION COMMON ── */
+  section { padding: 100px 48px; }
+
+  .section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--green-main);
+    margin-bottom: 16px;
+  }
+  .section-label::before {
+    content: '';
+    width: 20px; height: 2px;
+    background: var(--green-bright);
+    border-radius: 1px;
+  }
+
+  .section-title {
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1.1;
+    letter-spacing: -1px;
+    margin-bottom: 16px;
+  }
+  .section-title span { color: var(--green-main); }
+
+  .section-desc {
+    font-size: 16px;
+    color: var(--gray-mid);
+    line-height: 1.7;
+    max-width: 560px;
+  }
+
+  /* ── FEATURES ── */
+  #features { background: var(--off-white); }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 52px;
+  }
+
+  .feature-card {
+    background: var(--white);
+    border: 1px solid #e8e8e4;
+    border-radius: 16px;
+    padding: 32px 28px;
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    cursor: default;
+  }
+  .feature-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.07);
+    border-color: rgba(46,204,113,0.4);
+  }
+
+  .feature-icon {
+    width: 52px; height: 52px;
+    background: var(--green-light);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px;
+    margin-bottom: 20px;
+  }
+
+  .feature-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+
+  .feature-desc {
+    font-size: 14px;
+    color: var(--gray-mid);
+    line-height: 1.65;
+  }
+
+  .feature-tag {
+    display: inline-block;
+    margin-top: 16px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--green-main);
+    background: var(--green-light);
+    padding: 4px 10px;
+    border-radius: 4px;
+  }
+
+  /* ── SCHEDULE ── */
+  #schedule { background: var(--white); }
+
+  .schedule-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    margin-top: 52px;
+    align-items: start;
+  }
+
+  .schedule-list { display: flex; flex-direction: column; gap: 12px; }
+
+  .schedule-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: var(--off-white);
+    border: 1px solid #eee;
+    border-radius: 12px;
+    padding: 18px 22px;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .schedule-item:hover {
+    border-color: rgba(46,204,113,0.4);
+    background: var(--green-light);
+  }
+
+  .schedule-day {
+    min-width: 72px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--green-main);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .schedule-divider {
+    width: 1px; height: 28px;
+    background: #ddd; flex-shrink: 0;
+  }
+  .schedule-info { flex: 1; }
+  .schedule-name {
+    font-size: 15px; font-weight: 600; color: var(--text);
+  }
+  .schedule-place {
+    font-size: 12px; color: var(--gray-mid); margin-top: 2px;
+  }
+  .schedule-time {
+    font-size: 14px; font-weight: 700;
+    color: var(--text); white-space: nowrap;
+  }
+
+  .schedule-note {
+    margin-top: 20px;
+    padding: 16px 20px;
+    background: #f0fdf4;
+    border-left: 3px solid var(--green-bright);
+    border-radius: 0 8px 8px 0;
+    font-size: 13px;
+    color: var(--green-main);
+    line-height: 1.5;
+  }
+
+  .schedule-map {
+    background: var(--off-white);
+    border: 1px solid #eee;
+    border-radius: 16px;
+    overflow: hidden;
+    height: 100%;
+    min-height: 320px;
+    display: flex;
+    flex-direction: column;
+  }
+  .schedule-map-header {
+    padding: 20px 24px;
+    border-bottom: 1px solid #eee;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .map-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--green-bright); }
+  .map-label { font-size: 14px; font-weight: 600; color: var(--text); }
+  .schedule-map-body {
+    flex: 1;
+    display: flex; align-items: center; justify-content: center;
+    padding: 32px;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .map-locations { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+  .map-location {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 16px;
+    background: var(--white);
+    border: 1px solid #eee;
+    border-radius: 8px;
+    font-size: 13px;
+  }
+  .map-location-icon { font-size: 18px; }
+  .map-location-name { font-weight: 600; color: var(--text); }
+  .map-location-addr { color: var(--gray-mid); font-size: 12px; margin-top: 1px; }
+
+  /* ── COMPETITORS ── */
+  #competitors { background: var(--off-white); }
+
+  .comp-table-wrap {
+    margin-top: 52px;
+    background: var(--white);
+    border: 1px solid #eee;
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .comp-tbl {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .comp-tbl thead th {
+    padding: 14px 20px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--gray-mid);
+    background: var(--off-white);
+    text-align: left;
+    border-bottom: 1px solid #eee;
+  }
+  .comp-tbl tbody tr {
+    border-bottom: 1px solid #f5f5f3;
+    transition: background 0.15s;
+  }
+  .comp-tbl tbody tr:last-child { border-bottom: none; }
+  .comp-tbl tbody tr:hover { background: #fafaf8; }
+  .comp-tbl tbody tr.x5-row { background: #f0fdf4; }
+  .comp-tbl tbody tr.x5-row:hover { background: #e6f9ec; }
+  .comp-tbl td {
+    padding: 16px 20px;
+    font-size: 14px;
+    vertical-align: middle;
+  }
+
+  .tbl-company { font-weight: 700; color: var(--text); }
+  .tbl-sub { font-size: 11px; color: var(--gray-mid); margin-top: 2px; }
+  .x5-row .tbl-company { color: var(--green-mid); }
+
+  .badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .badge-pro { background: #e8f5e9; color: #2e7d32; }
+  .badge-corp { background: #f1f8e9; color: #558b2f; }
+  .badge-x5 { background: #2ecc71; color: #0a3d1f; }
+
+  .tbl-bar-wrap {
+    width: 160px; height: 6px;
+    background: #eee; border-radius: 3px; overflow: hidden;
+    display: inline-block; vertical-align: middle;
+  }
+  .tbl-bar { height: 100%; border-radius: 3px; }
+  .tbl-score {
+    font-size: 13px; font-weight: 700;
+    margin-left: 10px; display: inline-block;
+    vertical-align: middle; color: var(--gray-dark);
+  }
+
+  .comp-summary {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 16px;
+    margin-top: 24px;
+  }
+  .comp-sum-card {
+    background: var(--white);
+    border: 1px solid #eee;
+    border-radius: 12px;
+    padding: 22px 24px;
+  }
+  .comp-sum-card.accent {
+    background: #f0fdf4;
+    border-color: #a5d6a7;
+  }
+  .comp-sum-label { font-size: 12px; color: var(--gray-mid); margin-bottom: 6px; }
+  .comp-sum-val { font-size: 28px; font-weight: 900; color: var(--text); line-height: 1; }
+  .comp-sum-card.accent .comp-sum-val { color: var(--green-mid); }
+  .comp-sum-desc { font-size: 12px; color: var(--gray-mid); margin-top: 4px; }
+
+  /* ── FORM ── */
+  #form-section { background: var(--green-dark); position: relative; overflow: hidden; }
+
+  .form-bg {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(46,204,113,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(46,204,113,0.05) 1px, transparent 1px);
+    background-size: 50px 50px;
+    pointer-events: none;
+  }
+
+  .form-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    position: relative;
+  }
+
+  .form-left .section-label { color: var(--green-bright); }
+  .form-left .section-title { color: #fff; }
+  .form-left .section-desc { color: rgba(255,255,255,0.5); }
+
+  .form-perks {
+    margin-top: 32px;
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  .form-perk {
+    display: flex; align-items: center; gap: 12px;
+    font-size: 14px; color: rgba(255,255,255,0.75);
+  }
+  .form-perk-icon {
+    width: 28px; height: 28px;
+    background: rgba(46,204,113,0.15);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; flex-shrink: 0;
+  }
+
+  .form-card {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 36px 36px 32px;
+    position: relative;
+  }
+
+  .form-title {
+    font-size: 20px; font-weight: 800; color: var(--text);
+    margin-bottom: 24px;
+  }
+
+  .form-group { margin-bottom: 16px; }
+
+  .form-group label {
+    display: block;
+    font-size: 12px; font-weight: 600;
+    color: var(--gray-mid);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 6px;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1.5px solid #e8e8e4;
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: 'Inter', sans-serif;
+    color: var(--text);
+    background: var(--white);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+    appearance: none;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--green-main);
+    box-shadow: 0 0 0 3px rgba(46,125,50,0.1);
+  }
+  .form-group textarea { resize: vertical; min-height: 80px; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+  .form-submit {
+    width: 100%;
+    background: var(--green-main);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 15px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: background 0.2s, transform 0.15s;
+    font-family: 'Inter', sans-serif;
+  }
+  .form-submit:hover {
+    background: var(--green-mid);
+    transform: translateY(-1px);
+  }
+
+  .form-note {
+    font-size: 11px;
+    color: var(--gray-mid);
+    text-align: center;
+    margin-top: 12px;
+    line-height: 1.5;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #060f06;
+    padding: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid rgba(46,204,113,0.1);
+  }
+  .footer-logo { display: flex; align-items: center; gap: 10px; }
+  .footer-logo-mark {
+    width: 32px; height: 32px;
+    background: var(--green-bright);
+    border-radius: 7px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 900; font-size: 12px; color: #0a3d1f;
+  }
+  .footer-logo-text { color: rgba(255,255,255,0.6); font-size: 14px; }
+  .footer-copy { font-size: 12px; color: rgba(255,255,255,0.25); }
+  .footer-links { display: flex; gap: 24px; }
+  .footer-links a { font-size: 13px; color: rgba(255,255,255,0.4); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--green-bright); }
+
+  /* ── SCROLL ANIMATIONS ── */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .fade-up:nth-child(2) { transition-delay: 0.1s; }
+  .fade-up:nth-child(3) { transition-delay: 0.2s; }
+  .fade-up:nth-child(4) { transition-delay: 0.3s; }
+  .fade-up:nth-child(5) { transition-delay: 0.4s; }
+  .fade-up:nth-child(6) { transition-delay: 0.5s; }
+
+  /* ── SUCCESS STATE ── */
+  .form-success {
+    display: none;
+    text-align: center;
+    padding: 40px 20px;
+  }
+  .form-success-icon {
+    width: 64px; height: 64px;
+    background: var(--green-light);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 32px;
+    margin: 0 auto 16px;
+  }
+  .form-success h3 { font-size: 20px; font-weight: 800; color: var(--text); margin-bottom: 8px; }
+  .form-success p { font-size: 14px; color: var(--gray-mid); line-height: 1.6; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-mark">X5</div>
+    <div>
+      <div class="nav-logo-text">X5 FC</div>
+      <div class="nav-logo-sub">Корпоративная команда</div>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#features">О команде</a></li>
+    <li><a href="#schedule">Расписание</a></li>
+    <li><a href="#competitors">Рынок</a></li>
+    <li><a href="#form-section" class="nav-cta">Записаться</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-bg-circle"></div>
+  <div class="hero-bg-circle"></div>
+  <div class="hero-bg-circle"></div>
+
+  <div class="hero-badge">
+    <div class="hero-badge-dot"></div>
+    ПАО X5 Group · Корпоративный спорт
+  </div>
+
+  <h1>Футбольная<br><span>команда X5</span></h1>
+  <p class="hero-sub">Твоя карта. Твои голы. Твои возможности.<br>Присоединяйся к крупнейшей корпоративной команде России.</p>
+
+  <div class="hero-actions">
+    <a href="#form-section" class="btn-primary">⚽ Вступить в команду</a>
+    <a href="#schedule" class="btn-secondary">Расписание тренировок →</a>
+  </div>
+
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="hero-stat-num">328<span>K+</span></div>
+      <div class="hero-stat-label">сотрудников X5</div>
+    </div>
+    <div class="hero-stat-divider"></div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">3<span>×</span></div>
+      <div class="hero-stat-label">тренировки в неделю</div>
+    </div>
+    <div class="hero-stat-divider"></div>
+    <div class="hero-stat">
+      <div class="hero-stat-num"><span>₽</span>0</div>
+      <div class="hero-stat-label">участие бесплатно</div>
+    </div>
+    <div class="hero-stat-divider"></div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">12<span>+</span></div>
+      <div class="hero-stat-label">городов России</div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="section-label">О команде</div>
+  <h2 class="section-title">Почему стоит<br><span>вступить в X5 FC?</span></h2>
+  <p class="section-desc">Мы создаём больше, чем просто футбольную команду — это сообщество, развитие и здоровье внутри X5 Group.</p>
+
+  <div class="features-grid">
+    <div class="feature-card fade-up">
+      <div class="feature-icon">⚽</div>
+      <div class="feature-title">Полностью бесплатно</div>
+      <div class="feature-desc">Участие в тренировках, матчах и корпоративных турнирах — без каких-либо взносов для всех сотрудников X5.</div>
+      <span class="feature-tag">Для всех</span>
+    </div>
+    <div class="feature-card fade-up">
+      <div class="feature-icon">👕</div>
+      <div class="feature-title">Фирменная экипировка</div>
+      <div class="feature-desc">Профессиональная форма с логотипом X5 Group, бутсы и снаряжение — всё от компании.</div>
+      <span class="feature-tag">Форма X5</span>
+    </div>
+    <div class="feature-card fade-up">
+      <div class="feature-icon">🏆</div>
+      <div class="feature-title">Корпоративные турниры</div>
+      <div class="feature-desc">Участвуй в лигах среди компаний FMCG-сектора, межрегиональных чемпионатах и кубках X5.</div>
+      <span class="feature-tag">Соревнования</span>
+    </div>
+    <div class="feature-card fade-up">
+      <div class="feature-icon">🧠</div>
+      <div class="feature-title">Профессиональные тренеры</div>
+      <div class="feature-desc">Занятия под руководством сертифицированных тренеров — от новичков до опытных игроков.</div>
+      <span class="feature-tag">Развитие</span>
+    </div>
+    <div class="feature-card fade-up">
+      <div class="feature-icon">📱</div>
+      <div class="feature-title">Приложение команды</div>
+      <div class="feature-desc">Расписание матчей, статистика игроков, новости команды и коммуникация с тренером — в одном месте.</div>
+      <span class="feature-tag">Мобильно</span>
+    </div>
+    <div class="feature-card fade-up">
+      <div class="feature-icon">🤝</div>
+      <div class="feature-title">Нетворкинг внутри X5</div>
+      <div class="feature-desc">Знакомься с коллегами из разных подразделений и регионов в неформальной спортивной обстановке.</div>
+      <span class="feature-tag">Сообщество</span>
+    </div>
+  </div>
+</section>
+
+<!-- SCHEDULE -->
+<section id="schedule">
+  <div class="section-label">Расписание</div>
+  <h2 class="section-title">Тренировки <span>и матчи</span></h2>
+  <p class="section-desc">Регулярные тренировки три раза в неделю в удобных локациях Москвы и регионов.</p>
+
+  <div class="schedule-layout">
+    <div>
+      <div class="schedule-list">
+        <div class="schedule-item fade-up">
+          <div class="schedule-day">Пн</div>
+          <div class="schedule-divider"></div>
+          <div class="schedule-info">
+            <div class="schedule-name">Тренировка · Основной состав</div>
+            <div class="schedule-place">📍 СК «Лужники», поле №3</div>
+          </div>
+          <div class="schedule-time">19:00</div>
+        </div>
+        <div class="schedule-item fade-up">
+          <div class="schedule-day">Ср</div>
+          <div class="schedule-divider"></div>
+          <div class="schedule-info">
+            <div class="schedule-name">Тренировка · Все уровни</div>
+            <div class="schedule-place">📍 ФОК «Измайлово»</div>
+          </div>
+          <div class="schedule-time">18:30</div>
+        </div>
+        <div class="schedule-item fade-up">
+          <div class="schedule-day">Пт</div>
+          <div class="schedule-divider"></div>
+          <div class="schedule-info">
+            <div class="schedule-name">Тренировочный матч</div>
+            <div class="schedule-place">📍 Манеж «Сокол»</div>
+          </div>
+          <div class="schedule-time">19:30</div>
+        </div>
+        <div class="schedule-item fade-up">
+          <div class="schedule-day">Сб</div>
+          <div class="schedule-divider"></div>
+          <div class="schedule-info">
+            <div class="schedule-name">Матч / Турнир (по расписанию)</div>
+            <div class="schedule-place">📍 Разные площадки</div>
+          </div>
+          <div class="schedule-time">12:00</div>
+        </div>
+      </div>
+      <div class="schedule-note fade-up">
+        🟢 Тренировки открыты для всех сотрудников X5 без предварительного опыта.<br>Уровень определяется на первом занятии.
+      </div>
+    </div>
+
+    <div class="schedule-map fade-up">
+      <div class="schedule-map-header">
+        <div class="map-dot"></div>
+        <div class="map-label">Площадки Москвы</div>
+      </div>
+      <div class="schedule-map-body">
+        <div class="map-locations">
+          <div class="map-location">
+            <div class="map-location-icon">🏟</div>
+            <div>
+              <div class="map-location-name">СК «Лужники»</div>
+              <div class="map-location-addr">Лужнецкая наб., 24 · поле №3</div>
+            </div>
+          </div>
+          <div class="map-location">
+            <div class="map-location-icon">⚽</div>
+            <div>
+              <div class="map-location-name">ФОК «Измайлово»</div>
+              <div class="map-location-addr">Нижняя Первомайская ул., 50</div>
+            </div>
+          </div>
+          <div class="map-location">
+            <div class="map-location-icon">🏃</div>
+            <div>
+              <div class="map-location-name">Манеж «Сокол»</div>
+              <div class="map-location-addr">Ленинградский просп., 37</div>
+            </div>
+          </div>
+          <div class="map-location">
+            <div class="map-location-icon">📍</div>
+            <div>
+              <div class="map-location-name">+ 11 городов России</div>
+              <div class="map-location-addr">СПб, Казань, Екб, Новосибирск и др.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPETITORS -->
+<section id="competitors">
+  <div class="section-label">Анализ рынка</div>
+  <h2 class="section-title">Конкуренты <span>и позиция X5</span></h2>
+  <p class="section-desc">Корпоративный и профессиональный футбол крупнейших российских компаний · 2025–2026</p>
+
+  <div class="comp-table-wrap fade-up">
+    <table class="comp-tbl">
+      <thead>
+        <tr>
+          <th>Компания / проект</th>
+          <th>Формат</th>
+          <th>Бюджет</th>
+          <th>Охват</th>
+          <th>Присутствие на рынке</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><div class="tbl-company">Газпром / Зенит</div><div class="tbl-sub">ПАО Газпром</div></td>
+          <td><span class="badge badge-pro">Проф. клуб РПЛ</span></td>
+          <td>~17 млрд ₽</td>
+          <td>Нац. + Европа</td>
+          <td><div class="tbl-bar-wrap"><div class="tbl-bar" style="width:95%;background:#1a4a1a;"></div></div><span class="tbl-score">95</span></td>
+        </tr>
+        <tr>
+          <td><div class="tbl-company">Лукойл / Спартак</div><div class="tbl-sub">ПАО Лукойл</div></td>
+          <td><span class="badge badge-pro">Генеральный спонсор</span></td>
+          <td>~10 млрд ₽</td>
+          <td>Нац. + Европа</td>
+          <td><div class="tbl-bar-wrap"><div class="tbl-bar" style="width:88%;background:#2e7d32;"></div></div><span class="tbl-score">88</span></td>
+        </tr>
+        <tr>
+          <td><div class="tbl-company">РЖД / Локомотив</div><div class="tbl-sub">ОАО РЖД</div></td>
+          <td><span class="badge badge-pro">Владелец клуба</span></td>
+          <td>~8 млрд ₽</td>
+          <td>Национальный</td>
+          <td><div class="tbl-bar-wrap"><div class="tbl-bar" style="width:80%;background:#388e3c;"></div></div><span class="tbl-score">80</span></td>
+        </tr>
+        <tr>
+          <td><div class="tbl-company">ВТБ / Динамо</div><div class="tbl-sub">ПАО ВТБ</div></td>
+          <td><span class="badge badge-pro">Титульный спонсор</span></td>
+          <td>~6 млрд ₽</td>
+          <td>Национальный</td>
+          <td><div class="tbl-bar-wrap"><div class="tbl-bar" style="width:75%;background:#43a047;"></div></div><span class="tbl-score">75</span></td>
+        </tr>
+        <tr>
+          <td><div class="tbl-company">Сбер</div><div class="tbl-sub">ПАО Сбербанк</div></td>
+          <td><span class="badge badge-corp">Корп. турниры</span></td>
+          <td>~500 млн ₽</td>
+          <td>Внутренний</td>
+          <td><div class="tbl-bar-wrap"><div class="tbl-bar" style="width:55%;background:#66bb6a;"></div></div><span class="tbl-score">55</span></td>
+        </tr>
+        <tr>
+          <td><div class="tbl-company">Магнит</div><div class="tbl-sub">ПАО Магнит</div></td>
+          <td><span class="badge badge-corp">Корп. спорт</span></td>
+          <td>~200 млн ₽</td>
+          <td>Внутренний</td>
+          <td><div class="tbl-bar-wrap"><div class="tbl-bar" style="width:38%;background:#81c784;"></div></div><span class="tbl-score">38</span></td>
+        </tr>
+        <tr class="x5-row">
+          <td><div class="tbl-company">X5 Group ✦</div><div class="tbl-sub">ПАО Корп. центр ИКС 5</div></td>
+          <td><span class="badge badge-x5">Корп. команда</span></td>
+          <td style="color:#2e7d32;font-weight:700;">Потенциал роста</td>
+          <td style="color:#2e7d32;font-weight:700;">328 000+ сотр.</td>
+          <td><div class="tbl-bar-wrap"><div class="tbl-bar" style="width:45%;background:#2ecc71;"></div></div><span class="tbl-score" style="color:#1a4a1a;">45 →</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="comp-summary">
+    <div class="comp-sum-card fade-up">
+      <div class="comp-sum-label">Компаний с футб. проектами</div>
+      <div class="comp-sum-val">6 из 7</div>
+      <div class="comp-sum-desc">крупнейших корпораций РФ</div>
+    </div>
+    <div class="comp-sum-card fade-up">
+      <div class="comp-sum-label">Охват рынка корп. спорта</div>
+      <div class="comp-sum-val">71%</div>
+      <div class="comp-sum-desc">компаний уже инвестируют</div>
+    </div>
+    <div class="comp-sum-card accent fade-up">
+      <div class="comp-sum-label">Потенциал роста X5</div>
+      <div class="comp-sum-val">328 000+</div>
+      <div class="comp-sum-desc">сотрудников — крупнейшая аудитория</div>
+    </div>
+  </div>
+</section>
+
+<!-- FORM -->
+<section id="form-section">
+  <div class="form-bg"></div>
+  <div class="form-layout">
+    <div class="form-left">
+      <div class="section-label">Запись</div>
+      <h2 class="section-title" style="color:#fff;">Вступи в<br><span style="color:var(--green-bright);">команду X5 FC</span></h2>
+      <p class="section-desc">Заполни форму — мы свяжемся с тобой в течение одного рабочего дня и расскажем о первой тренировке.</p>
+      <div class="form-perks">
+        <div class="form-perk"><div class="form-perk-icon">✅</div> Открыто для всех сотрудников X5</div>
+        <div class="form-perk"><div class="form-perk-icon">🎽</div> Форма и экипировка предоставляются</div>
+        <div class="form-perk"><div class="form-perk-icon">📍</div> Площадки в 12+ городах России</div>
+        <div class="form-perk"><div class="form-perk-icon">⚡</div> Первая тренировка уже на следующей неделе</div>
+      </div>
+    </div>
+
+    <div>
+      <div class="form-card">
+        <div class="form-title">Запись в команду</div>
+        <div id="form-fields">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Имя</label>
+              <input type="text" placeholder="Иван">
+            </div>
+            <div class="form-group">
+              <label>Фамилия</label>
+              <input type="text" placeholder="Петров">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Корпоративный e-mail</label>
+            <input type="email" placeholder="i.petrov@x5.ru">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Телефон</label>
+              <input type="tel" placeholder="+7 (___) ___-__-__">
+            </div>
+            <div class="form-group">
+              <label>Город</label>
+              <select>
+                <option value="">Выбери город</option>
+                <option>Москва</option>
+                <option>Санкт-Петербург</option>
+                <option>Казань</option>
+                <option>Екатеринбург</option>
+                <option>Новосибирск</option>
+                <option>Другой</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Уровень игры</label>
+            <select>
+              <option value="">Выбери уровень</option>
+              <option>Новичок — играю редко</option>
+              <option>Любитель — играю для удовольствия</option>
+              <option>Опытный — играю в любительских лигах</option>
+              <option>Продвинутый — профессиональный опыт</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Пожелания (необязательно)</label>
+            <textarea placeholder="Расскажи о себе или задай вопрос..."></textarea>
+          </div>
+          <button class="form-submit" onclick="submitForm()">⚽ Отправить заявку</button>
+          <p class="form-note">Нажимая кнопку, ты соглашаешься с политикой обработки персональных данных X5 Group</p>
+        </div>
+        <div class="form-success" id="form-success">
+          <div class="form-success-icon">✅</div>
+          <h3>Заявка отправлена!</h3>
+          <p>Спасибо! Мы свяжемся с тобой в течение одного рабочего дня и расскажем о первой тренировке.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">
+    <div class="footer-logo-mark">X5</div>
+    <div class="footer-logo-text">X5 FC · ПАО X5 Group © 2025</div>
+  </div>
+  <div class="footer-links">
+    <a href="#">О команде</a>
+    <a href="#">Расписание</a>
+    <a href="#">Контакты</a>
+    <a href="#">Политика конфиденциальности</a>
+  </div>
+  <div class="footer-copy">Корпоративный проект X5 Group</div>
+</footer>
+
+<script>
+  // Scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Form submit
+  function submitForm() {
+    document.getElementById('form-fields').style.display = 'none';
+    document.getElementById('form-success').style.display = 'block';
+  }
+
+  // Smooth nav highlight
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let cur = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 100) cur = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + cur
+        ? 'var(--green-bright)'
+        : '';
+    });
+  });
+</script>
+</body>
+</html>
